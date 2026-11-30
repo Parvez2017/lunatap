@@ -315,6 +315,38 @@ def _shared_control(
     return first
 
 
+def _switch_control(element: dict[str, Any], elements: list[dict[str, Any]]) -> dict[str, Any]:
+    """The actual switch to tap when ``element`` is a row-wide Switch.
+
+    SwiftUI reports a Toggle twice: a Switch spanning the whole row (label
+    included) and the real switch at its trailing edge. A tap at the row's
+    centre lands on the label and does not toggle (live: "Oat milk" in the
+    Lunar Brew example stayed off), so tap the inner switch instead.
+    """
+    if str(element.get("class") or "") != "Switch":
+        return element
+    outer = _frame(element)
+    if outer is None:
+        return element
+
+    def centre_inside(other: dict[str, Any]) -> bool:
+        frame = _frame(other)
+        if frame is None:
+            return False
+        cx, cy = (frame[0] + frame[2]) / 2, (frame[1] + frame[3]) / 2
+        return outer[0] <= cx <= outer[2] and outer[1] <= cy <= outer[3]
+
+    inner = [
+        other
+        for other in elements
+        if other is not element
+        and str(other.get("class") or "") == "Switch"
+        and _area(_frame(other)) < _area(outer)
+        and centre_inside(other)
+    ]
+    return min(inner, key=lambda e: _area(_frame(e))) if inner else element
+
+
 def _area(frame: tuple[int, int, int, int] | None) -> int:
     if frame is None:
         return 0
@@ -964,7 +996,7 @@ class HarnessSession:
             element = next((e for e in elements if e.get("index") == index), None)
             if element is None:
                 return f"No element [{index}] on the last observation (1..{len(elements)})."
-            return self._point_of(element), True
+            return self._point_of(_switch_control(element, elements)), True
         if isinstance(target, str) and target.strip():
             wanted = target.strip().lower()
             exact = [e for e in elements if str(e.get("text") or "").strip().lower() == wanted]
@@ -993,7 +1025,7 @@ class HarnessSession:
                     f"[{e.get('index')}] {e.get('class')} '{e.get('text')}'" for e in found
                 )
                 return f"'{target}' matches several elements, pick one by index: {listed}."
-            return self._point_of(found[0]), True
+            return self._point_of(_switch_control(found[0], elements)), True
         return "Give a target: an element index, its text, or [x, y] pixels."
 
     @staticmethod

@@ -52,6 +52,14 @@ SCREENS = {
         _el("Map", "Button", (660, 2600, 990, 2800)),
         _el("Map", "StaticText", (760, 2700, 890, 2780)),
     ],
+    # A SwiftUI Toggle, as WDA reports it (live: Lunar Brew's "Oat milk"):
+    # a row-wide Switch, its label, and the real switch at the trailing edge
+    # (whose frame pokes a few pixels past the row).
+    "toggle": [
+        _el("Oat milk  +$0.50", "Switch", (107, 1939, 1212, 2028)),
+        _el("Oat milk  +$0.50", "StaticText", (107, 1950, 503, 2013)),
+        _el("0", "Switch", (1028, 1939, 1217, 2028)),
+    ],
     "general": [
         _el("General", "NavigationBar", (0, 200, W, 300)),
         _el("About", "Cell", (60, 1100, 1260, 1260)),
@@ -92,6 +100,7 @@ COLORS = {
     "about": "lightblue",
     "alert": "pink",
     "jobs": "lightyellow",
+    "toggle": "lightcyan",
     "proxy": "lavender",
 }
 TRANSITIONS = {("settings", "General"): "general", ("general", "About"): "about"}
@@ -359,6 +368,17 @@ async def test_a_tree_element_beats_ocr_text_and_type_prefers_the_field(started)
     port, server = [c for c in actuator.calls if c[0] == "input_text"]
     assert port[2] == (598, 324)  # the TextField's centre, 0-1000
     assert server[2] == (598, 255)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("target", ["Oat milk", 1])
+async def test_a_toggle_row_taps_its_switch_not_its_label(started, target):
+    session, controller, actuator = started
+    controller.screen = "toggle"
+    await session.observe()
+    outcome = await session.act("tap", target=target, observe_after=False)
+    assert outcome.ok, outcome.message
+    assert actuator.calls == [("click", 850, 691)]  # the inner switch's centre, 0-1000
 
 
 @pytest.mark.asyncio
