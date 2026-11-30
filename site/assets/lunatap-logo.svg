@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>Lunatap</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1E1B4B"/>
+      <stop offset="1" stop-color="#4338CA"/>
+    </linearGradient>
+    <linearGradient id="moon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FDF4C9"/>
+      <stop offset="1" stop-color="#F5C451"/>
+    </linearGradient>
+    <mask id="crescent">
+      <rect width="256" height="256" fill="#fff"/>
+      <circle cx="146" cy="96" r="70" fill="#000"/>
+    </mask>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#sky)"/>
+  <circle cx="58" cy="62" r="3" fill="#fff" opacity=".7"/>
+  <circle cx="204" cy="54" r="2.5" fill="#fff" opacity=".55"/>
+  <circle cx="212" cy="122" r="2" fill="#fff" opacity=".45"/>
+  <circle cx="112" cy="124" r="76" fill="url(#moon)" mask="url(#crescent)"/>
+  <circle cx="174" cy="178" r="44" fill="none" stroke="#fff" stroke-width="5" opacity=".28"/>
+  <circle cx="174" cy="178" r="28" fill="none" stroke="#fff" stroke-width="6" opacity=".55"/>
+  <circle cx="174" cy="178" r="13" fill="#fff"/>
+</svg>

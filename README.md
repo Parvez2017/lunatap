@@ -19,6 +19,7 @@
 </p>
 
 <p align="center">
+  <a href="https://parvez2017.github.io/lunatap/">Website</a> ·
   <a href="#install">Install</a> ·
   <a href="#see-it-work">Demo</a> ·
   <a href="#what-your-agent-can-do">Tools</a> ·
@@ -390,6 +391,8 @@ make typecheck   # pyright
 See [CONTRIBUTING.md](CONTRIBUTING.md). Report security issues privately as described in [SECURITY.md](SECURITY.md).
 
 ## Credits
+
+Built by [Md Parvej Hosen](https://www.linkedin.com/in/parvej2017/), Founding Engineer at Flight Technologies Inc.
 
 Lunatap began as a fork of [Artemis](https://github.com/google/artemis) by Google, and includes code from [Mobile-Use](https://github.com/minitap-ai/mobile-use) by Minitap. Both are under Apache 2.0; see [NOTICE](NOTICE). The first iOS support came from [Artemis #175](https://github.com/google/artemis/pull/175) by banggaoo.
 
