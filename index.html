@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lunatap: let your AI agent test your iOS app</title>
+  <meta name="description" content="Lunatap is an open-source MCP server. Your agent in Claude Code, Cursor or Codex builds your iOS app, taps through it on a simulator or iPhone, checks every screen and brings back logs and network calls as evidence.">
+  <meta property="og:title" content="Lunatap: let your AI agent test your iOS app">
+  <meta property="og:description" content="An open-source MCP server for Claude Code, Cursor and Codex: build, tap through and verify iOS apps on simulators and iPhones.">
+  <meta property="og:image" content="https://parvez2017.github.io/lunatap/assets/og.png">
+  <meta property="og:url" content="https://parvez2017.github.io/lunatap/">
+  <meta name="author" content="Md Parvej Hosen">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#1b1844">
+  <link rel="icon" href="assets/lunatap-logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" data-nav>
+    <a class="brand" href="#top" aria-label="Lunatap home">
+      <img src="assets/lunatap-logo.svg" alt="" width="32" height="32">
+      <span>Lunatap</span>
+    </a>
+    <nav aria-label="Main">
+      <a href="#loop">How it works</a>
+      <a href="#tools">Tools</a>
+      <a href="#video">Video</a>
+      <a class="nav-gh" href="https://github.com/Parvez2017/lunatap">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero: the night sky, the phone, the one command -->
+    <section class="hero" id="top">
+      <div class="sky" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="kicker"><span class="dot" aria-hidden="true"></span>Open source · MCP server for iOS</p>
+          <h1>Let your AI agent test your iOS&nbsp;app.</h1>
+          <p class="lede">
+            Your agent in Claude Code, Cursor or Codex builds the app, taps through it on a simulator or an iPhone,
+            checks every screen, and brings back the logs and network calls as proof.
+          </p>
+
+          <div class="install" data-copy-root>
+            <div class="install-cmd" tabindex="0" aria-label="Install command">
+              <span class="prompt" aria-hidden="true">$</span>
+              <code data-copy-text>curl -fsSL https://raw.githubusercontent.com/Parvez2017/lunatap/main/install.sh | bash</code>
+            </div>
+            <button class="copy" type="button" data-copy aria-label="Copy install command">
+              <span data-copy-label>Copy</span>
+            </button>
+          </div>
+          <p class="install-note">One command for macOS with Xcode. It adds Lunatap to every AI IDE it finds.</p>
+
+          <div class="hero-actions">
+            <a class="btn btn-moon" href="https://github.com/Parvez2017/lunatap">Star on GitHub</a>
+            <a class="btn btn-ghost" href="#loop">See how it works</a>
+          </div>
+        </div>
+
+        <div class="stage" data-stage>
+          <div class="moon moon-hero" aria-hidden="true"></div>
+          <ol class="calls" aria-label="Tool calls the agent makes, in sync with the video">
+            <li data-at="0"><code>mobile_observe()</code><span>Hello Lunatap · 10 elements</span></li>
+            <li data-at="1.2"><code>mobile_act("type", "Your name", "Ada")</code><span>OK: Typed 'Ada'</span></li>
+            <li data-at="4.6"><code>mobile_act("press_key", "ENTER")</code><span>Keyboard closed</span></li>
+            <li data-at="6.1"><code>mobile_act("tap", "Tap me")</code><span>Tapped 1 times · 156 log lines</span></li>
+            <li data-at="8.5"><code>mobile_act("tap", "Tap me")</code><span>Tapped 2 times</span></li>
+            <li data-at="11.2"><code>mobile_assert("Tapped 2 times")</code><span class="pass">PASS</span></li>
+            <li data-at="11.9"><code>mobile_act("tap", "About")</code><span>Screen: About</span></li>
+          </ol>
+
+          <figure class="phone">
+            <div class="phone-screen">
+              <video data-phone src="assets/phone-demo.mp4" poster="assets/phone-poster.jpg"
+                     autoplay muted loop playsinline preload="auto"
+                     aria-label="Lunatap typing a name, tapping a button twice and opening the About screen in an iOS simulator"></video>
+            </div>
+            <figcaption>Real recording. Lunatap driving the example app on an iPhone 17 Pro Max simulator.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="works-with">
+        <span>Works with</span>
+        <ul>
+          <li>Claude Code</li><li>Cursor</li><li>Codex</li><li>Windsurf</li><li>VS Code</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- The loop -->
+    <section class="loop" id="loop">
+      <div class="wrap">
+        <h2>Write code. See it run.<br>Know it works.</h2>
+        <p class="section-lede">
+          Your agent already writes Swift. Lunatap gives it hands and eyes on a real device, so it can check its own
+          work instead of asking you to.
+        </p>
+
+        <div class="loop-grid" data-tabs>
+          <div class="steps" role="tablist" aria-label="The loop">
+            <button role="tab" id="t-build" aria-controls="p-build" aria-selected="true">
+              <b>Build</b>
+              <span>Compile the Xcode project for the simulator, install it, relaunch it. Errors come back as <code>file:line</code>.</span>
+            </button>
+            <button role="tab" id="t-look" aria-controls="p-look" aria-selected="false" tabindex="-1">
+              <b>Look</b>
+              <span>One numbered list of what's really on screen: the accessibility tree plus on-device text recognition.</span>
+            </button>
+            <button role="tab" id="t-act" aria-controls="p-act" aria-selected="false" tabindex="-1">
+              <b>Act</b>
+              <span>Tap, type, swipe by label or index. A tap is refused if the screen moved since the agent looked.</span>
+            </button>
+            <button role="tab" id="t-check" aria-controls="p-check" aria-selected="false" tabindex="-1">
+              <b>Check</b>
+              <span>Assert what the screen should say. A failure returns the screen, the logs and the requests.</span>
+            </button>
+          </div>
+
+          <div class="terminal" aria-live="polite">
+            <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i><span>agent ⇄ lunatap</span></div>
+<pre role="tabpanel" id="p-build" aria-labelledby="t-build"><span class="c">› mobile_build(path="examples/HelloLunatap")</span>
+<span class="r">BUILD FAILED</span>: HelloLunatap.xcodeproj after 5s, 1 error(s):
+  ContentView.swift:17: cannot convert value of type
+  'String' to expected argument type 'Int'
+
+<span class="c">› mobile_build(path="examples/HelloLunatap")</span>
+<span class="g">Built</span> HelloLunatap.xcodeproj in 2s.
+Logs: capture running, process HelloLunatap
+Installed and launched dev.lunatap.HelloLunatap
+on iPhone 17 Pro Max.</pre>
+<pre role="tabpanel" id="p-look" aria-labelledby="t-look" hidden><span class="c">› mobile_observe()</span>
+Screen: <b>Hello Lunatap</b> — 10 elements, 1320x2868
+[1] Application 'HelloLunatap'
+[2] StaticText 'Hello Lunatap'
+[3] StaticText 'Counter'
+[4] StaticText 'Tapped 0 times'
+[5] Button 'Tap me'
+[6] StaticText 'Greeting'
+[7] TextField 'Your name'
+[8] StaticText 'Hello!'</pre>
+<pre role="tabpanel" id="p-act" aria-labelledby="t-act" hidden><span class="c">› mobile_act(action="tap", target="Tap me")</span>
+<span class="g">OK</span>: Tapped at [500, 300] (normalized).
+Screen changed.
+Logs: 156 line(s) during step 1;
+      mobile_logs(action='read', since_step=1)
+Screen: Hello Lunatap — 10 elements
+[4] StaticText 'Tapped 1 times'
+[5] Button 'Tap me'</pre>
+<pre role="tabpanel" id="p-check" aria-labelledby="t-check" hidden><span class="c">› mobile_assert(text="Tapped 1 times")</span>
+<span class="g">PASS</span>: 'Tapped 1 times' is present on screen.
+
+<span class="c">› mobile_logs(action="status")</span>
+Log capture running: simctl log stream,
+process HelloLunatap, 443 lines buffered,
+1 step marks</pre>
+          </div>
+        </div>
+        <p class="footnote">Every line above is real output from a run on the example app in this repository.</p>
+      </div>
+    </section>
+
+    <!-- Evidence -->
+    <section class="evidence">
+      <div class="wrap evidence-grid">
+        <div>
+          <h2>Every step brings its own&nbsp;evidence.</h2>
+          <p>
+            Start log and network capture once. From then on, each action reports the log lines the app wrote and the
+            HTTP calls it made while that step ran. When checkout fails, the failing request and the server's reason
+            are already attached to the step that caused it.
+          </p>
+          <ul class="ticks">
+            <li>The app's unified log, with heartbeat noise filtered out</li>
+            <li>HTTP traffic through mitmproxy, collapsed by endpoint</li>
+            <li>Screenshots and a screen recording for every run</li>
+          </ul>
+        </div>
+        <div class="snippet">
+<pre><span class="c">› mobile_logs(action="start", bundle_id="com.example.shop")</span>
+<span class="c">› mobile_net(action="start")</span>
+<span class="c">› mobile_act(action="tap", target="Checkout")</span>
+<span class="g">OK</span>: Tapped at [500, 880] (normalized).
+Screen changed.
+Logs: <b>14</b> line(s) during step 3; mobile_logs(…since_step=3)
+Network: <b>2</b> request(s) so far during step 3, <span class="r">1 failed</span>
+
+<span class="c">› mobile_net(action="read", since_step=3, failed_only=True)</span>
+POST api.example.com/v1/orders  <span class="r">403</span>  card_declined</pre>
+          <p class="snippet-note">An example shop app; the reply lines are Lunatap's own format.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Capabilities -->
+    <section class="caps" id="tools">
+      <div class="wrap">
+        <h2 class="caps-title">Everything your agent needs, nothing it&nbsp;doesn't.</h2>
+
+        <div class="caps-list">
+          <article class="cap cap-wide">
+            <h3>Record once. Replay on every build.</h3>
+            <p>Walk a path with your agent, save it as a flow, and replay it in CI. The run stops at the first step that lands on the wrong screen.</p>
+<pre><span class="c">$</span> lunatap flow run flows/
+<span class="g">PASS</span> flow 'login': 6/6 step(s) in 11.2s
+<span class="g">PASS</span> flow 'add-to-cart': 4/4 step(s) in 7.9s
+<span class="r">FAIL</span> flow 'checkout': 3/5 step(s) in 6.4s</pre>
+          </article>
+
+          <article class="cap">
+            <h3>Walkthrough videos</h3>
+            <p>Any session becomes a captioned MP4 with idle moments cut, plus screenshots and a steps file. The phone above is one.</p>
+          </article>
+
+          <article class="cap">
+            <h3>Map pins, too</h3>
+            <p>Pins drawn on a map aren't in the accessibility tree. <code>detect="markers"</code> finds them, clusters included, so your agent can tap them.</p>
+          </article>
+
+          <article class="cap">
+            <h3>Real iPhones</h3>
+            <p>Simulators on Xcode 15 and later, and paired iPhones and iPads with a free Apple developer account.</p>
+          </article>
+
+          <article class="cap">
+            <h3>Or hand it the whole task</h3>
+            <p>Give a goal in plain English, and Lunatap's own agent plans, acts and verifies it with Gemini, OpenAI or a local model.</p>
+          </article>
+        </div>
+
+        <div class="tools">
+          <h3>The tools</h3>
+          <dl>
+            <div><dt>mobile_build</dt><dd>Build from source, install, start logs, launch</dd></div>
+            <div><dt>mobile_observe</dt><dd>Numbered list of what's on screen</dd></div>
+            <div><dt>mobile_act</dt><dd>Tap, type, swipe, keys, alerts, links</dd></div>
+            <div><dt>mobile_assert</dt><dd>Check text is, or isn't, on screen</dd></div>
+            <div><dt>mobile_logs</dt><dd>The app's log, step by step</dd></div>
+            <div><dt>mobile_net</dt><dd>HTTP traffic, step by step</dd></div>
+            <div><dt>mobile_flow</dt><dd>Record, save and replay paths</dd></div>
+            <div><dt>mobile_walkthrough</dt><dd>Captioned video of the session</dd></div>
+            <div><dt>mobile_run_task</dt><dd>Hand a whole goal to Lunatap's agent</dd></div>
+            <div><dt>mobile_diagnose</dt><dd>Find and fix setup problems</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Launch video -->
+    <section class="video" id="video">
+      <div class="wrap">
+        <h2>Forty seconds of Lunatap.</h2>
+        <div class="video-frame">
+          <video data-launch controls playsinline preload="metadata" poster="assets/launch-poster.png">
+            <source src="assets/lunatap-launch.mp4" type="video/mp4">
+          </video>
+        </div>
+      </div>
+    </section>
+
+    <!-- Closing install -->
+    <section class="closing">
+      <div class="moon moon-small" aria-hidden="true"></div>
+      <div class="wrap closing-inner">
+        <h2>One command. Every IDE on your&nbsp;Mac.</h2>
+        <div class="install install-light" data-copy-root>
+          <div class="install-cmd" tabindex="0" aria-label="Install command">
+            <span class="prompt" aria-hidden="true">$</span>
+            <code data-copy-text>curl -fsSL https://raw.githubusercontent.com/Parvez2017/lunatap/main/install.sh | bash</code>
+          </div>
+          <button class="copy" type="button" data-copy aria-label="Copy install command">
+            <span data-copy-label>Copy</span>
+          </button>
+        </div>
+        <p class="closing-then">Then restart your IDE and ask: <em>“Open Settings on the simulator and tell me the iOS version.”</em></p>
+        <div class="hero-actions">
+          <a class="btn btn-moon" href="https://github.com/Parvez2017/lunatap">View on GitHub</a>
+          <a class="btn btn-ghost" href="https://github.com/Parvez2017/lunatap/blob/main/docs/ios.md">Read the iOS guide</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <a class="brand" href="#top"><img src="assets/lunatap-logo.svg" alt="" width="24" height="24"><span>Lunatap</span></a>
+      <p class="foot-credit">
+        Built by <a href="https://www.linkedin.com/in/parvej2017/">Md Parvej Hosen</a>, Founding Engineer at Flight Technologies Inc.<br>
+        Open source under Apache 2.0. Began as a fork of Artemis by Google.
+      </p>
+      <nav aria-label="Footer">
+        <a href="https://github.com/Parvez2017/lunatap">GitHub</a>
+        <a href="https://github.com/Parvez2017/lunatap/issues">Issues</a>
+        <a href="https://github.com/Parvez2017/lunatap/blob/main/SECURITY.md">Security</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+</body>
+</html>
