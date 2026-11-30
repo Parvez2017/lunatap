@@ -507,7 +507,7 @@ pre b { color: var(--ink); font-weight: 600; }
 .foot-cell a:not(.brand):not(.pill-btn) { color: var(--ink-2); text-decoration: none; width: fit-content; transition: color 0.2s; }
 .foot-cell a:not(.brand):not(.pill-btn):hover { color: var(--ink); }
 .foot-bottom {
-  display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: space-between;
+  display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; justify-content: flex-end;
   padding: 22px 4px 0; font-size: 0.84rem;
 }
 .foot-bottom p { margin: 0; }
