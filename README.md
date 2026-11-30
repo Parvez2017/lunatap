@@ -203,7 +203,7 @@ It runs on **simulators** (Xcode 15 and later) and **real iPhones and iPads** wi
 | `mobile_assert` / `mobile_wait_for` | Check that text is, or isn't, on screen |
 | `mobile_logs` | The app's log, lined up with each step |
 | `mobile_net` | HTTP traffic through mitmproxy, lined up with each step |
-| `mobile_flow` | Record a path, save it, replay it |
+| `mobile_flow` | Record a path, save it, replay it, on several simulators at once |
 | `mobile_walkthrough` | Record a captioned video of the session |
 | `mobile_run_task` | Hand a whole goal to Lunatap's own agent |
 | `mobile_diagnose` | Find out what's wrong with the setup, and fix what it can |
@@ -275,7 +275,20 @@ mobile_flow(action="save")
 ```bash
 lunatap flow run login --device-serial <UDID>
 lunatap flow run flows/               # every flow in a folder; exits 1 on the first failure
+
+# the same flow on several simulators at once: build once, install everywhere
+lunatap flow run examples/LunarBrew/flows/ --project examples/LunarBrew \
+  --devices "iPhone 17 Pro Max, iPhone 17e, iPad Pro 11-inch (M5)"
 ```
+
+```
+PASS  iPhone 17 Pro Max      iOS 26.5   83.0s  1 flow(s), 9/9 step(s)
+PASS  iPhone 17e             iOS 26.5  102.6s  1 flow(s), 9/9 step(s)
+PASS  iPad Pro 11-inch (M5)  iOS 26.5  122.0s  1 flow(s), 9/9 step(s)
+3/3 device(s) passed
+```
+
+Missing simulators are created; add `@ iOS 18` to a name to pick a runtime. From your IDE, `mobile_flow(action="run", name="examples/LunarBrew/flows/lunar-order.json", devices=[...], project="examples/LunarBrew")` does the same.
 
 A replay checks the screen titles it recorded, so a step that lands on the wrong screen fails. Set `LUNATAP_FLOWS_DIR` to keep flows in your app's repository.
 
@@ -394,7 +407,7 @@ Run `lunatap doctor`, or ask your agent to call `mobile_diagnose`. Either one ch
 - Build from source with `--watch`
 - Observe, act and assert, with a pixel check before each tap
 - Logs and network capture for each step
-- Flows replayed from the CLI
+- Flows replayed from the CLI, on several simulators in parallel
 - Walkthrough videos and map-pin detection
 - An autonomous agent on Gemini, OpenAI, OpenAI-compatible servers or Ollama
 
@@ -408,7 +421,7 @@ Run `lunatap doctor`, or ask your agent to call `mobile_diagnose`. Either one ch
 6. **Export flows as XCUITest** to keep in your app's repository.
 7. **Builds for real devices,** and walkthroughs recorded on them.
 
-**Later:** simulator pools for parallel flows, visual diffs between builds, and a Claude Code plugin.
+**Later:** cloud real devices (an Appium backend for device farms), visual diffs between builds, and a Claude Code plugin.
 
 Ideas and pull requests are welcome. [Open an issue](https://github.com/Parvez2017/lunatap/issues).
 

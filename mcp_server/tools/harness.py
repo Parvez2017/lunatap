@@ -230,6 +230,10 @@ async def mobile_flow(
     action: str,
     name: str | None = None,
     device_serial: str | None = None,
+    devices: list[str] | None = None,
+    app_path: str | None = None,
+    project: str | None = None,
+    scheme: str | None = None,
 ) -> str:
     """Saved flows: record this session, save it, replay it on the next build.
 
@@ -239,6 +243,11 @@ async def mobile_flow(
     reports the first failing step or check with the screen; `list` and
     `show` as named. Flows are saved under `$LUNATAP_FLOWS_DIR`, else `flows/` next to
     Lunatap's traces dir (never the app repo); `record` prints the path.
+    `run` with `devices` (simulator names such as ["iPhone 17 Pro", "iPhone 17e",
+    "iPad Pro 11-inch (M5)"], or UDIDs; "name @ iOS 26.5" picks a runtime, and
+    missing simulators are created) replays the flow on all of them in
+    parallel, after installing `app_path` or one build of `project`, and
+    returns a pass/fail line per device.
     """
     from lunatap.harness.flows import Flow, flows_dir, list_flows, run_flow
 
@@ -251,6 +260,20 @@ async def mobile_flow(
             if not name:
                 return "Error: 'show' needs a flow name."
             return Flow.load(name).describe()
+        if action == "run" and devices:
+            if not name:
+                return "Error: 'run' needs a flow name or path."
+            from lunatap.harness import matrix
+
+            from lunatap.harness.flows import flows_in
+
+            paths = flows_in(name)
+            if not paths:
+                return f"Error: no flow named {name!r} (flows dir: {flows_dir()})."
+            runs = await matrix.run_matrix(
+                paths, matrix.parse_devices(devices), app_path, project, scheme
+            )
+            return matrix.describe_matrix(runs)
         session = await _get_session(device_serial)
         if action == "record":
             if not name:

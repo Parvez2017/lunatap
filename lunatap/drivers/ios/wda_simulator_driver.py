@@ -36,6 +36,7 @@ from pathlib import Path
 import os
 import re
 import tempfile
+import threading
 from typing import Any, Literal
 import zlib
 
@@ -127,6 +128,23 @@ async def port_owner(port: int) -> PortOwner:
     if match:
         return PortOwner("simulator", match.group(1).upper(), command)
     return PortOwner("other", None, command)
+
+
+#: Ports this process has handed to a simulator, so parallel starts on several
+#: simulators (one thread each in a device matrix) never pick the same free
+#: port before either one listens on it.
+_RESERVED_PORTS: dict[int, str] = {}
+_RESERVE_LOCK = threading.Lock()
+
+
+def _reserve(port: int, udid: str) -> bool:
+    """Claim ``port`` for ``udid`` unless another simulator in this process has it."""
+    with _RESERVE_LOCK:
+        holder = _RESERVED_PORTS.get(port)
+        if holder is not None and holder != udid:
+            return False
+        _RESERVED_PORTS[port] = udid
+        return True
 
 
 def fallback_ports(udid: str) -> list[int]:
@@ -222,8 +240,11 @@ class WdaSimulatorDriver(PhysicalIosDriver):
         configured = bool(os.environ.get(WDA_PORT_ENV))
         first = self._wda_port()
         for port in [first] if configured else [first, *fallback_ports(mine)]:
+            if _RESERVED_PORTS.get(port, mine) != mine:
+                continue
             owner = await port_owner(port)
-            if owner.state in ("free", "unknown") or (owner.udid or "").upper() == mine:
+            ours = owner.state in ("free", "unknown") or (owner.udid or "").upper() == mine
+            if ours and _reserve(port, mine):
                 if port != first:
                     logger.info(
                         f"Port {first} is held by {self._describe(await port_owner(first))}; "

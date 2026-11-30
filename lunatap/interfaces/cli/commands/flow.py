@@ -62,12 +62,47 @@ def run_command(
     device_serial: Annotated[
         str | None, typer.Option("--device-serial", "-d", help="Simulator or device UDID.")
     ] = None,
+    devices: Annotated[
+        str | None,
+        typer.Option(
+            "--devices",
+            help='Run on several simulators in parallel, e.g. "iPhone 17 Pro, iPhone 17e, '
+            'iPad Pro 11-inch (M5)". Add "@ iOS 26.5" to pick a runtime; missing ones are created.',
+        ),
+    ] = None,
+    app: Annotated[
+        str | None, typer.Option("--app", help="Simulator .app to install on every device first.")
+    ] = None,
+    project: Annotated[
+        str | None,
+        typer.Option(
+            "--project", help="Build this app folder once and install it on every device."
+        ),
+    ] = None,
+    scheme: Annotated[str | None, typer.Option("--scheme", help="Scheme for --project.")] = None,
 ) -> None:
-    """Replay one flow or every flow in a folder; exit 1 on the first failing flow."""
+    """Replay flows on one device, or on several simulators at once with --devices."""
     paths = flows_in(target)
     if not paths:
         console.print(f"[red]No flows at {target!r}[/red] (flows dir: {flows_dir()})")
         raise typer.Exit(code=2)
+    if devices:
+        from lunatap.harness.matrix import MatrixError, describe_matrix, parse_devices, run_matrix
+
+        def update(run, status):
+            console.print(f"  [dim]{run.name or run.spec}:[/dim] {status}")
+
+        try:
+            runs = asyncio.run(
+                run_matrix(paths, parse_devices(devices), app, project, scheme, on_update=update)
+            )
+        except MatrixError as exc:
+            console.print(f"[red]{exc}[/red]")
+            raise typer.Exit(code=2) from exc
+        console.print("\n" + describe_matrix(runs))
+        if not all(r.passed for r in runs):
+            raise typer.Exit(code=1)
+        return
     results = asyncio.run(_run_all(paths, device_serial))
     failed = [r for r in results if not r.passed]
     console.print(

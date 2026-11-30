@@ -1,0 +1,57 @@
+{
+  "name": "lunar-order",
+  "created": "2026-11-30T22:52:41.001393+00:00",
+  "device": "D4499A27-A89A-4C42-96FE-2538DA8B5A61",
+  "steps": [
+    {
+      "kind": "act",
+      "action": "tap",
+      "target": "Moonlight Latte, tonight's pick"
+    },
+    {
+      "kind": "act",
+      "action": "tap",
+      "target": "Large"
+    },
+    {
+      "kind": "act",
+      "action": "tap",
+      "target": "Oat milk"
+    },
+    {
+      "kind": "assert",
+      "text": "$6.70",
+      "state": "present",
+      "timeout_ms": 5000
+    },
+    {
+      "kind": "act",
+      "action": "tap",
+      "target": "Add to cart"
+    },
+    {
+      "kind": "act",
+      "action": "tap",
+      "target": "Cart",
+      "screen": "Cart"
+    },
+    {
+      "kind": "assert",
+      "text": "Total",
+      "state": "present",
+      "timeout_ms": 5000
+    },
+    {
+      "kind": "act",
+      "action": "tap",
+      "target": "Place order",
+      "screen": "Cart"
+    },
+    {
+      "kind": "assert",
+      "text": "Order confirmed",
+      "state": "present",
+      "timeout_ms": 5000
+    }
+  ]
+}

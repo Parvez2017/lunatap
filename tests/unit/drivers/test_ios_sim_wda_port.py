@@ -37,6 +37,12 @@ RUNNER = (
 
 
 @pytest.fixture(autouse=True)
+def _no_reserved_ports(monkeypatch):
+    """Port reservations are per process; keep each test's to itself."""
+    monkeypatch.setattr(wda_simulator_driver, "_RESERVED_PORTS", {})
+
+
+@pytest.fixture(autouse=True)
 def _no_port_env(monkeypatch):
     for key in ("ARTEMIS_IOS_WDA_PORT", "ARTEMIS_IOS_WDA_URL"):
         monkeypatch.delenv(key, raising=False)
@@ -150,3 +156,21 @@ async def test_port_owner_free_other_and_unknown(monkeypatch):
     assert (await port_owner(8100)).state == "other"
     fake_commands(monkeypatch, {"lsof": None})
     assert (await port_owner(8100)).state == "unknown"
+
+
+@pytest.mark.asyncio
+async def test_simulators_started_together_never_share_a_port(monkeypatch):
+    """Both see 8100 free before either listens: the second must move on."""
+    owners(monkeypatch, {})
+    first = await WdaSimulatorDriver(MINE)._wda_candidates()
+    second = await WdaSimulatorDriver(OTHER)._wda_candidates()
+    assert first == ["http://127.0.0.1:8100"]
+    assert second == [f"http://127.0.0.1:{fallback_ports(OTHER)[0]}"]
+
+
+@pytest.mark.asyncio
+async def test_a_simulator_keeps_its_own_reservation(monkeypatch):
+    owners(monkeypatch, {})
+    await WdaSimulatorDriver(MINE)._wda_candidates()
+    again = await WdaSimulatorDriver(MINE)._wda_candidates()  # a new driver, same simulator
+    assert again == ["http://127.0.0.1:8100"]

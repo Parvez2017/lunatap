@@ -41,6 +41,12 @@ def _clean_env(monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _no_reserved_ports(monkeypatch):
+    """Port reservations are per process; keep each test's to itself."""
+    monkeypatch.setattr(wda_simulator_driver, "_RESERVED_PORTS", {})
+
+
+@pytest.fixture(autouse=True)
 def _ports_free(monkeypatch):
     """Keep port choice off the host: tests that need an owner patch it themselves."""
 
