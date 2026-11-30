@@ -18,7 +18,8 @@
 #   curl -fsSL https://raw.githubusercontent.com/Parvez2017/lunatap/main/install.sh | bash
 #
 # Options (after `bash -s --` when piped):
-#   --ide <name>   claude, cursor, codex, windsurf, vscode, cline, antigravity or all.
+#   --ide <name>   claude, cursor, codex, windsurf, vscode, antigravity, cline, roo,
+                 openclaw or all.
 #                  Repeatable. Default: every IDE found on this Mac (Claude Code if none).
 #   --dir <path>   Where to install. Default: $LUNATAP_HOME or ~/.lunatap.
 #   --branch <b>   Git branch or tag to install. Default: main.
@@ -148,7 +149,8 @@ usage() {
   cat <<'EOF'
 Install or update Lunatap and register its MCP server with your IDEs.
 
-  --ide <name>   claude, cursor, codex, windsurf, vscode, cline, antigravity or all.
+  --ide <name>   claude, cursor, codex, windsurf, vscode, antigravity, cline, roo,
+                 openclaw or all.
                  Repeatable. Default: every IDE found on this Mac (Claude Code if none).
   --dir <path>   Where to install. Default: $LUNATAP_HOME or ~/.lunatap.
   --branch <b>   Git branch or tag to install. Default: main.
@@ -164,6 +166,10 @@ detect_ides() {
   { command -v codex >/dev/null || [ -d "$HOME/.codex" ]; } && ides+=(codex)
   { [ -d "$HOME/.codeium/windsurf" ] || [ -d "/Applications/Windsurf.app" ]; } && ides+=(windsurf)
   [ -d "/Applications/Visual Studio Code.app" ] && ides+=(vscode)
+  { [ -d "/Applications/Antigravity.app" ] || [ -d "$HOME/.gemini/antigravity" ]; } && ides+=(antigravity)
+  { [ -d "$HOME/.cline" ] || ls -d "$HOME"/.vscode/extensions/saoudrizwan.claude-dev-* >/dev/null 2>&1; } && ides+=(cline)
+  { [ -d "$HOME/.roo" ] || ls -d "$HOME"/.vscode/extensions/rooveterinaryinc.roo-cline-* >/dev/null 2>&1; } && ides+=(roo)
+  { command -v openclaw >/dev/null || [ -d "$HOME/.openclaw" ]; } && ides+=(openclaw)
   [ ${#ides[@]} -gt 0 ] || ides=(claude)
   return 0
 }
