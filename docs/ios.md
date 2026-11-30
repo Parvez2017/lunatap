@@ -85,7 +85,7 @@ From your IDE, ask:
 
 The agent calls `mobile_build`, fixes any compiler errors it gets back, then taps through the app. Builds go to `~/Library/Caches/lunatap/DerivedData`, so Xcode's own build folder is untouched.
 
-To try it before you point it at your own app, build the example in this repository: `lunatap build ~/.lunatap/examples/HelloLunatap`.
+To try it before you point it at your own app, build an example app from this repository: `lunatap build ~/.lunatap/examples/LunarBrew`.
 
 > Building for a real iPhone isn't supported yet. For a phone, build and install your app from Xcode as usual, then let Lunatap test it.
 

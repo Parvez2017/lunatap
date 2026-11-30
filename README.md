@@ -117,20 +117,22 @@ uv run lunatap mcp --install claude
 
 **You ask:**
 
-> *Build the HelloLunatap example, type "Ada" into the name field, tap the button twice, check the counter, then open About. Make it a walkthrough video.*
+> *Build the Lunar Brew example, order a large Moonlight Latte with oat milk, check the price and the cart total, then place the order. Make it a walkthrough video.*
 
 **Your agent calls:**
 
 ```python
-mobile_build(path="examples/HelloLunatap")
+mobile_build(path="examples/LunarBrew")
 mobile_walkthrough(action="start",
-                   name="Lunatap drives an iOS app")
-mobile_act(action="type", target="Your name",
-           text="Ada")
-mobile_act(action="tap", target="Tap me")
-mobile_act(action="tap", target="Tap me")
-mobile_assert(text="Tapped 2 times")   # PASS
-mobile_act(action="tap", target="About")
+    name="Lunatap orders a Moonlight Latte")
+mobile_act(action="tap", target="Moonlight Latte")
+mobile_act(action="tap", target="Large")
+mobile_act(action="tap", target="Oat milk")
+mobile_assert(text="$6.70")             # PASS
+mobile_act(action="tap", target="Add to cart")
+mobile_act(action="tap", target="Cart")
+mobile_act(action="tap", target="Place order")
+mobile_assert(text="Order confirmed")   # PASS
 mobile_walkthrough(action="stop")
 ```
 
@@ -138,7 +140,7 @@ mobile_walkthrough(action="stop")
 
 </td>
 <td width="45%" align="center" valign="top">
-<img src="docs/assets/demo.gif" width="300" alt="Lunatap typing, tapping and navigating in the HelloLunatap example app on an iPhone simulator, with a caption for each step">
+<img src="docs/assets/demo.gif" width="300" alt="Lunatap ordering a large Moonlight Latte with oat milk in the Lunar Brew example app on an iPhone simulator, with a caption for each step">
 </td>
 </tr>
 </table>
