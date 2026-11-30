@@ -85,13 +85,15 @@
           <div class="stage-side">
             <p class="stage-label">Tool calls</p>
             <ol class="calls" aria-label="Tool calls the agent makes, in sync with the video">
-              <li data-at="0"><code>mobile_observe()</code><span>Hello Lunatap · 10 elements</span></li>
-              <li data-at="1.2"><code>mobile_act("type", "Your name", "Ada")</code><span>OK: Typed 'Ada'</span></li>
-              <li data-at="4.6"><code>mobile_act("press_key", "ENTER")</code><span>Keyboard closed</span></li>
-              <li data-at="6.1"><code>mobile_act("tap", "Tap me")</code><span>Tapped 1 times · 156 log lines</span></li>
-              <li data-at="8.5"><code>mobile_act("tap", "Tap me")</code><span>Tapped 2 times</span></li>
-              <li data-at="11.2"><code>mobile_assert("Tapped 2 times")</code><span class="pass">PASS</span></li>
-              <li data-at="11.9"><code>mobile_act("tap", "About")</code><span>Screen: About</span></li>
+              <li data-at="0"><code>mobile_build("examples/LunarBrew")</code><span>Built in 1s · launched</span></li>
+              <li data-at="0.6"><code>mobile_act("tap", "Moonlight Latte")</code><span>Add to cart · $5.80</span></li>
+              <li data-at="3.6"><code>mobile_act("tap", "Large")</code><span>Add to cart · $6.20</span></li>
+              <li data-at="7.0"><code>mobile_act("tap", "Oat milk")</code><span>Switch on · $6.70</span></li>
+              <li data-at="11.0"><code>mobile_assert("$6.70")</code><span class="pass">PASS</span></li>
+              <li data-at="11.6"><code>mobile_act("tap", "Add to cart")</code><span>Added · cart badge 1</span></li>
+              <li data-at="14.0"><code>mobile_act("tap", "Cart")</code><span>Total $6.70</span></li>
+              <li data-at="18.1"><code>mobile_act("tap", "Place order")</code><span>Order #1042 · ready in 6 min</span></li>
+              <li data-at="20.8"><code>mobile_assert("Order confirmed")</code><span class="pass">PASS</span></li>
             </ol>
           </div>
 
@@ -100,7 +102,7 @@
             <div class="phone-screen">
               <video data-phone src="assets/phone-demo.mp4" poster="assets/phone-poster.jpg"
                      autoplay muted loop playsinline preload="auto"
-                     aria-label="Lunatap typing a name, tapping a button twice and opening the About screen in an iOS simulator"></video>
+                     aria-label="Lunatap ordering a large Moonlight Latte with oat milk in the Lunar Brew example app on an iOS simulator"></video>
             </div>
             <figcaption>Real recording · iPhone 17 Pro Max simulator</figcaption>
           </figure>
@@ -108,14 +110,14 @@
           <div class="stage-side stage-right">
             <div class="bubble">
               <p class="stage-label">You ask</p>
-              <p>“Type Ada into the name field, tap the button twice, check the counter, then open About.”</p>
+              <p>“Order a large Moonlight Latte with oat milk, check the price, then place the order.”</p>
             </div>
             <div class="bubble bubble-result" data-result>
               <p class="stage-label">Agent reports</p>
               <ul>
-                <li><span class="ok-dot" aria-hidden="true"></span>Greeting shows “Hello, Ada!”</li>
-                <li><span class="ok-dot" aria-hidden="true"></span>Counter reads “Tapped 2 times”</li>
-                <li><span class="ok-dot" aria-hidden="true"></span>About screen opens</li>
+                <li><span class="ok-dot" aria-hidden="true"></span>Price updated to $6.70</li>
+                <li><span class="ok-dot" aria-hidden="true"></span>Cart total is $6.70</li>
+                <li><span class="ok-dot" aria-hidden="true"></span>Order #1042 confirmed</li>
               </ul>
             </div>
           </div>
@@ -248,7 +250,7 @@ POST api.example.com/v1/orders  <span class="r">403</span>  card_declined</pre>
           <article class="card">
             <div class="card-visual visual-video" aria-hidden="true">
               <img src="assets/phone-poster.jpg" alt="" loading="lazy">
-              <span class="caption-chip">4. Tap a button by its label</span>
+              <span class="caption-chip">4. Add oat milk</span>
             </div>
             <h3>Walkthrough videos</h3>
             <p>Turn any session into a captioned MP4 with idle moments cut, plus screenshots and a steps file.</p>
