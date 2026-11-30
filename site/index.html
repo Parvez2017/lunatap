@@ -5,116 +5,145 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lunatap: let your AI agent test your iOS app</title>
   <meta name="description" content="Lunatap is an open-source MCP server. Your agent in Claude Code, Cursor or Codex builds your iOS app, taps through it on a simulator or iPhone, checks every screen and brings back logs and network calls as evidence.">
+  <meta name="author" content="Md Parvej Hosen">
   <meta property="og:title" content="Lunatap: let your AI agent test your iOS app">
-  <meta property="og:description" content="An open-source MCP server for Claude Code, Cursor and Codex: build, tap through and verify iOS apps on simulators and iPhones.">
+  <meta property="og:description" content="An open-source MCP server for Claude Code, Cursor, Codex and more: build, tap through and verify iOS apps on simulators and iPhones.">
   <meta property="og:image" content="https://parvez2017.github.io/lunatap/assets/og.png">
   <meta property="og:url" content="https://parvez2017.github.io/lunatap/">
-  <meta name="author" content="Md Parvej Hosen">
   <meta property="og:type" content="website">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#1b1844">
+  <meta name="theme-color" content="#111116">
+  <meta name="color-scheme" content="dark">
   <link rel="icon" href="assets/lunatap-logo.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
   <header class="nav" data-nav>
-    <a class="brand" href="#top" aria-label="Lunatap home">
-      <img src="assets/lunatap-logo.svg" alt="" width="32" height="32">
-      <span>Lunatap</span>
-    </a>
-    <nav aria-label="Main">
-      <a href="#loop">How it works</a>
-      <a href="#tools">Tools</a>
-      <a href="#video">Video</a>
-      <a class="nav-gh" href="https://github.com/Parvez2017/lunatap">GitHub</a>
-    </nav>
+    <div class="nav-inner">
+      <a class="brand" href="#top" aria-label="Lunatap home">
+        <img src="assets/lunatap-logo.svg" alt="" width="28" height="28">
+        <span>Lunatap</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#loop">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#tools">Tools</a>
+        <a href="https://github.com/Parvez2017/lunatap/blob/main/docs/ios.md">Docs</a>
+      </nav>
+      <a class="nav-cta" href="https://github.com/Parvez2017/lunatap">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.640-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.150 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        Star on GitHub
+      </a>
+    </div>
   </header>
 
   <main id="main">
-    <!-- Hero: the night sky, the phone, the one command -->
+    <!-- Hero -->
     <section class="hero" id="top">
-      <div class="sky" aria-hidden="true"></div>
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
 
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <p class="kicker"><span class="dot" aria-hidden="true"></span>Open source · MCP server for iOS</p>
-          <h1>Let your AI agent test your iOS&nbsp;app.</h1>
-          <p class="lede">
-            Your agent in Claude Code, Cursor or Codex builds the app, taps through it on a simulator or an iPhone,
-            checks every screen, and brings back the logs and network calls as proof.
-          </p>
+      <div class="hero-copy wrap">
+        <a class="pill" href="https://github.com/Parvez2017/lunatap">
+          <span class="pill-tag">New</span> Open source · v0.1 <span aria-hidden="true">→</span>
+        </a>
+        <h1>Let your AI agent<br>test your iOS app.</h1>
+        <p class="lede">
+          An open-source MCP server. Your coding agent builds the app, taps through it on a simulator or an iPhone,
+          checks every screen, and brings back the logs and network calls as proof.
+        </p>
 
-          <div class="install" data-copy-root>
-            <div class="install-cmd" tabindex="0" aria-label="Install command">
-              <span class="prompt" aria-hidden="true">$</span>
-              <code data-copy-text>curl -fsSL https://raw.githubusercontent.com/Parvez2017/lunatap/main/install.sh | bash</code>
-            </div>
-            <button class="copy" type="button" data-copy aria-label="Copy install command">
-              <span data-copy-label>Copy</span>
-            </button>
-          </div>
-          <p class="install-note">One command for macOS with Xcode. It adds Lunatap to every AI coding tool it finds.</p>
-
-          <div class="hero-actions">
-            <a class="btn btn-moon" href="https://github.com/Parvez2017/lunatap">Star on GitHub</a>
-            <a class="btn btn-ghost" href="#loop">See how it works</a>
-          </div>
+        <div class="install" data-copy-root>
+          <span class="prompt" aria-hidden="true">$</span>
+          <code class="install-cmd" data-copy-text tabindex="0">curl -fsSL https://raw.githubusercontent.com/Parvez2017/lunatap/main/install.sh | bash</code>
+          <button class="copy" type="button" data-copy aria-label="Copy install command">
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M5 1.5A1.5 1.5 0 0 1 6.5 0h7A1.5 1.5 0 0 1 15 1.5v7a1.5 1.5 0 0 1-1.5 1.5H12v-1.5h1.5v-7h-7V3H5V1.5ZM1 6.5A1.5 1.5 0 0 1 2.5 5h7A1.5 1.5 0 0 1 11 6.5v7A1.5 1.5 0 0 1 9.5 15h-7A1.5 1.5 0 0 1 1 13.5v-7Zm1.5 0v7h7v-7h-7Z"/></svg>
+            <span data-copy-label>Copy</span>
+          </button>
         </div>
+        <p class="install-note">macOS with Xcode · adds Lunatap to every AI coding tool on your Mac</p>
+      </div>
+
+      <!-- The stage: prompt, live tool calls, the real phone recording -->
+      <div class="stage-frame wrap">
+        <span class="cross cross-tl" aria-hidden="true"></span>
+        <span class="cross cross-tr" aria-hidden="true"></span>
+        <span class="cross cross-bl" aria-hidden="true"></span>
+        <span class="cross cross-br" aria-hidden="true"></span>
 
         <div class="stage" data-stage>
-          <div class="moon moon-hero" aria-hidden="true"></div>
-          <ol class="calls" aria-label="Tool calls the agent makes, in sync with the video">
-            <li data-at="0"><code>mobile_observe()</code><span>Hello Lunatap · 10 elements</span></li>
-            <li data-at="1.2"><code>mobile_act("type", "Your name", "Ada")</code><span>OK: Typed 'Ada'</span></li>
-            <li data-at="4.6"><code>mobile_act("press_key", "ENTER")</code><span>Keyboard closed</span></li>
-            <li data-at="6.1"><code>mobile_act("tap", "Tap me")</code><span>Tapped 1 times · 156 log lines</span></li>
-            <li data-at="8.5"><code>mobile_act("tap", "Tap me")</code><span>Tapped 2 times</span></li>
-            <li data-at="11.2"><code>mobile_assert("Tapped 2 times")</code><span class="pass">PASS</span></li>
-            <li data-at="11.9"><code>mobile_act("tap", "About")</code><span>Screen: About</span></li>
-          </ol>
+          <div class="stage-side">
+            <p class="stage-label">Tool calls</p>
+            <ol class="calls" aria-label="Tool calls the agent makes, in sync with the video">
+              <li data-at="0"><code>mobile_observe()</code><span>Hello Lunatap · 10 elements</span></li>
+              <li data-at="1.2"><code>mobile_act("type", "Your name", "Ada")</code><span>OK: Typed 'Ada'</span></li>
+              <li data-at="4.6"><code>mobile_act("press_key", "ENTER")</code><span>Keyboard closed</span></li>
+              <li data-at="6.1"><code>mobile_act("tap", "Tap me")</code><span>Tapped 1 times · 156 log lines</span></li>
+              <li data-at="8.5"><code>mobile_act("tap", "Tap me")</code><span>Tapped 2 times</span></li>
+              <li data-at="11.2"><code>mobile_assert("Tapped 2 times")</code><span class="pass">PASS</span></li>
+              <li data-at="11.9"><code>mobile_act("tap", "About")</code><span>Screen: About</span></li>
+            </ol>
+          </div>
 
           <figure class="phone">
+            <div class="moon" aria-hidden="true"></div>
             <div class="phone-screen">
               <video data-phone src="assets/phone-demo.mp4" poster="assets/phone-poster.jpg"
                      autoplay muted loop playsinline preload="auto"
                      aria-label="Lunatap typing a name, tapping a button twice and opening the About screen in an iOS simulator"></video>
             </div>
-            <figcaption>Real recording. Lunatap driving the example app on an iPhone 17 Pro Max simulator.</figcaption>
+            <figcaption>Real recording · iPhone 17 Pro Max simulator</figcaption>
           </figure>
+
+          <div class="stage-side stage-right">
+            <div class="bubble">
+              <p class="stage-label">You ask</p>
+              <p>“Type Ada into the name field, tap the button twice, check the counter, then open About.”</p>
+            </div>
+            <div class="bubble bubble-result" data-result>
+              <p class="stage-label">Agent reports</p>
+              <ul>
+                <li><span class="ok-dot" aria-hidden="true"></span>Greeting shows “Hello, Ada!”</li>
+                <li><span class="ok-dot" aria-hidden="true"></span>Counter reads “Tapped 2 times”</li>
+                <li><span class="ok-dot" aria-hidden="true"></span>About screen opens</li>
+              </ul>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="works-with">
-        <span>Works with</span>
-        <ul>
-          <li><span class="tool-icon" style="--icon: url(assets/icons/claude.svg)" aria-hidden="true"></span>Claude Code</li>
-          <li><span class="tool-icon" style="--icon: url(assets/icons/cursor.svg)" aria-hidden="true"></span>Cursor</li>
-          <li><span class="tool-icon" style="--icon: url(assets/icons/openai.svg)" aria-hidden="true"></span>Codex</li>
-          <li><span class="tool-icon" style="--icon: url(assets/icons/windsurf.svg)" aria-hidden="true"></span>Windsurf</li>
-          <li><span class="tool-icon" style="--icon: url(assets/icons/vscode.svg)" aria-hidden="true"></span>VS Code</li>
-          <li><span class="tool-icon" style="--icon: url(assets/icons/antigravity.svg)" aria-hidden="true"></span>Antigravity</li>
-          <li><span class="tool-icon" style="--icon: url(assets/icons/cline.svg)" aria-hidden="true"></span>Cline</li>
-          <li><span class="tool-icon" style="--icon: url(assets/icons/roo.svg)" aria-hidden="true"></span>Roo Code</li>
-          <li><span class="tool-icon" style="--icon: url(assets/icons/openclaw.svg)" aria-hidden="true"></span>OpenClaw</li>
-          <li><span class="tool-icon" style="--icon: url(assets/icons/commandcode.svg)" aria-hidden="true"></span>Command Code</li>
-          <li class="any-mcp">+ any MCP client</li>
-        </ul>
+      <!-- Sliding logos -->
+      <div class="logos">
+        <p>Works with the AI coding tools you already use</p>
+        <div class="marquee" data-marquee>
+          <ul class="marquee-track">
+            <li><span class="tool-icon" style="--icon: url(assets/icons/claude.svg)" aria-hidden="true"></span>Claude Code</li>
+            <li><span class="tool-icon" style="--icon: url(assets/icons/cursor.svg)" aria-hidden="true"></span>Cursor</li>
+            <li><span class="tool-icon" style="--icon: url(assets/icons/openai.svg)" aria-hidden="true"></span>Codex</li>
+            <li><span class="tool-icon" style="--icon: url(assets/icons/windsurf.svg)" aria-hidden="true"></span>Windsurf</li>
+            <li><span class="tool-icon" style="--icon: url(assets/icons/vscode.svg)" aria-hidden="true"></span>VS Code</li>
+            <li><span class="tool-icon" style="--icon: url(assets/icons/antigravity.svg)" aria-hidden="true"></span>Antigravity</li>
+            <li><span class="tool-icon" style="--icon: url(assets/icons/cline.svg)" aria-hidden="true"></span>Cline</li>
+            <li><span class="tool-icon" style="--icon: url(assets/icons/roo.svg)" aria-hidden="true"></span>Roo Code</li>
+            <li><span class="tool-icon" style="--icon: url(assets/icons/openclaw.svg)" aria-hidden="true"></span>OpenClaw</li>
+            <li><span class="tool-icon" style="--icon: url(assets/icons/commandcode.svg)" aria-hidden="true"></span>Command Code</li>
+          </ul>
+        </div>
       </div>
     </section>
 
     <!-- The loop -->
-    <section class="loop" id="loop">
+    <section class="section loop" id="loop">
       <div class="wrap">
-        <h2>Write code. See it run.<br>Know it works.</h2>
-        <p class="section-lede">
-          Your agent already writes Swift. Lunatap gives it hands and eyes on a real device, so it can check its own
-          work instead of asking you to.
-        </p>
+        <header class="section-head">
+          <h2>Write code. See it run.<br><span class="dim">Know it works.</span></h2>
+          <p>Your agent already writes Swift. Lunatap gives it hands and eyes on a real device, so it checks its own work instead of asking you to.</p>
+        </header>
 
         <div class="loop-grid" data-tabs>
           <div class="steps" role="tablist" aria-label="The loop">
@@ -179,98 +208,106 @@ process HelloLunatap, 443 lines buffered,
       </div>
     </section>
 
-    <!-- Evidence -->
-    <section class="evidence">
-      <div class="wrap evidence-grid">
-        <div>
-          <h2>Every step brings its own&nbsp;evidence.</h2>
-          <p>
-            Start log and network capture once. From then on, each action reports the log lines the app wrote and the
-            HTTP calls it made while that step ran. When checkout fails, the failing request and the server's reason
-            are already attached to the step that caused it.
-          </p>
-          <ul class="ticks">
-            <li>The app's unified log, with heartbeat noise filtered out</li>
-            <li>HTTP traffic through mitmproxy, collapsed by endpoint</li>
-            <li>Screenshots and a screen recording for every run</li>
-          </ul>
-        </div>
-        <div class="snippet">
-<pre><span class="c">› mobile_logs(action="start", bundle_id="com.example.shop")</span>
-<span class="c">› mobile_net(action="start")</span>
-<span class="c">› mobile_act(action="tap", target="Checkout")</span>
+    <!-- Feature cards -->
+    <section class="section" id="features">
+      <div class="wrap">
+        <header class="section-head">
+          <h2>Everything your agent needs<br><span class="dim">to test an iOS app.</span></h2>
+        </header>
+
+        <div class="bento" data-spotlight>
+          <article class="card card-wide">
+            <div class="card-copy">
+              <h3>Evidence with every step</h3>
+              <p>Each action reports the log lines the app wrote and the HTTP calls it made while that step ran. A failing step arrives with its reason.</p>
+            </div>
+<pre class="card-code"><span class="c">› mobile_act(action="tap", target="Checkout")</span>
 <span class="g">OK</span>: Tapped at [500, 880] (normalized).
-Screen changed.
-Logs: <b>14</b> line(s) during step 3; mobile_logs(…since_step=3)
-Network: <b>2</b> request(s) so far during step 3, <span class="r">1 failed</span>
+Logs: <b>14</b> line(s) during step 3
+Network: <b>2</b> request(s) during step 3, <span class="r">1 failed</span>
 
 <span class="c">› mobile_net(action="read", since_step=3, failed_only=True)</span>
 POST api.example.com/v1/orders  <span class="r">403</span>  card_declined</pre>
-          <p class="snippet-note">An example shop app; the reply lines are Lunatap's own format.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Capabilities -->
-    <section class="caps" id="tools">
-      <div class="wrap">
-        <h2 class="caps-title">Everything your agent needs, nothing it&nbsp;doesn't.</h2>
-
-        <div class="caps-list">
-          <article class="cap cap-wide">
-            <h3>Record once. Replay on every build.</h3>
-            <p>Walk a path with your agent, save it as a flow, and replay it in CI. The run stops at the first step that lands on the wrong screen.</p>
-<pre><span class="c">$</span> lunatap flow run flows/
-<span class="g">PASS</span> flow 'login': 6/6 step(s) in 11.2s
-<span class="g">PASS</span> flow 'add-to-cart': 4/4 step(s) in 7.9s
-<span class="r">FAIL</span> flow 'checkout': 3/5 step(s) in 6.4s</pre>
           </article>
 
-          <article class="cap">
+          <article class="card">
+            <div class="card-visual visual-flows" aria-hidden="true">
+              <span><i class="g">PASS</i> login · 6/6</span>
+              <span><i class="g">PASS</i> add-to-cart · 4/4</span>
+              <span><i class="r">FAIL</i> checkout · 3/5</span>
+            </div>
+            <h3>Record once, replay in CI</h3>
+            <p>Save a path as a flow. <code>lunatap flow run flows/</code> replays it on every build and stops at the first wrong screen.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-visual visual-video" aria-hidden="true">
+              <img src="assets/phone-poster.jpg" alt="" loading="lazy">
+              <span class="caption-chip">4. Tap a button by its label</span>
+            </div>
             <h3>Walkthrough videos</h3>
-            <p>Any session becomes a captioned MP4 with idle moments cut, plus screenshots and a steps file. The phone above is one.</p>
+            <p>Turn any session into a captioned MP4 with idle moments cut, plus screenshots and a steps file.</p>
           </article>
 
-          <article class="cap">
+          <article class="card">
+            <div class="card-visual visual-pins" aria-hidden="true">
+              <i style="left: 18%; top: 30%"></i><i style="left: 42%; top: 58%"></i><i style="left: 66%; top: 26%"></i>
+              <b style="left: 70%; top: 62%">57+</b>
+            </div>
             <h3>Map pins, too</h3>
-            <p>Pins drawn on a map aren't in the accessibility tree. <code>detect="markers"</code> finds them, clusters included, so your agent can tap them.</p>
+            <p>Pins drawn on a map aren't in the accessibility tree. <code>detect="markers"</code> finds them, clusters included.</p>
           </article>
 
-          <article class="cap">
-            <h3>Real iPhones</h3>
-            <p>Simulators on Xcode 15 and later, and paired iPhones and iPads with a free Apple developer account.</p>
+          <article class="card">
+            <div class="card-visual visual-devices" aria-hidden="true">
+              <span class="dev">Simulator<small>Xcode 15–27</small></span>
+              <span class="dev">iPhone<small>free Apple ID</small></span>
+            </div>
+            <h3>Simulators and real iPhones</h3>
+            <p>Simulators on Xcode 15 and later, and paired iPhones and iPads through WebDriverAgent.</p>
           </article>
 
-          <article class="cap">
+          <article class="card">
+            <div class="card-visual visual-agent" aria-hidden="true">
+              <span>plan</span><em>→</em><span>check</span><em>→</em><span>act</span><em>→</em><span>verify</span>
+            </div>
             <h3>Or hand it the whole task</h3>
             <p>Give a goal in plain English, and Lunatap's own agent plans, acts and verifies it with Gemini, OpenAI or a local model.</p>
           </article>
         </div>
+      </div>
+    </section>
 
-        <div class="tools">
-          <h3>The tools</h3>
-          <dl>
-            <div><dt>mobile_build</dt><dd>Build from source, install, start logs, launch</dd></div>
-            <div><dt>mobile_observe</dt><dd>Numbered list of what's on screen</dd></div>
-            <div><dt>mobile_act</dt><dd>Tap, type, swipe, keys, alerts, links</dd></div>
-            <div><dt>mobile_assert</dt><dd>Check text is, or isn't, on screen</dd></div>
-            <div><dt>mobile_logs</dt><dd>The app's log, step by step</dd></div>
-            <div><dt>mobile_net</dt><dd>HTTP traffic, step by step</dd></div>
-            <div><dt>mobile_flow</dt><dd>Record, save and replay paths</dd></div>
-            <div><dt>mobile_walkthrough</dt><dd>Captioned video of the session</dd></div>
-            <div><dt>mobile_run_task</dt><dd>Hand a whole goal to Lunatap's agent</dd></div>
-            <div><dt>mobile_diagnose</dt><dd>Find and fix setup problems</dd></div>
-          </dl>
-        </div>
+    <!-- Tools -->
+    <section class="section" id="tools">
+      <div class="wrap tools-grid">
+        <header class="section-head">
+          <h2>Ten tools.<br><span class="dim">One MCP server.</span></h2>
+          <p>Your IDE's agent does the thinking, so these need no model key. Only <code>mobile_run_task</code> calls a model of its own.</p>
+        </header>
+        <dl class="tools">
+          <div><dt>mobile_build</dt><dd>Build from source, install, start logs, launch</dd></div>
+          <div><dt>mobile_observe</dt><dd>Numbered list of what's on screen</dd></div>
+          <div><dt>mobile_act</dt><dd>Tap, type, swipe, keys, alerts, links</dd></div>
+          <div><dt>mobile_assert</dt><dd>Check text is, or isn't, on screen</dd></div>
+          <div><dt>mobile_logs</dt><dd>The app's log, step by step</dd></div>
+          <div><dt>mobile_net</dt><dd>HTTP traffic, step by step</dd></div>
+          <div><dt>mobile_flow</dt><dd>Record, save and replay paths</dd></div>
+          <div><dt>mobile_walkthrough</dt><dd>Captioned video of the session</dd></div>
+          <div><dt>mobile_run_task</dt><dd>Hand a whole goal to Lunatap's agent</dd></div>
+          <div><dt>mobile_diagnose</dt><dd>Find and fix setup problems</dd></div>
+        </dl>
       </div>
     </section>
 
     <!-- Launch video -->
-    <section class="video" id="video">
+    <section class="section video" id="video">
       <div class="wrap">
-        <h2>Forty seconds of Lunatap.</h2>
+        <header class="section-head section-head-center">
+          <h2>See Lunatap in forty seconds.</h2>
+        </header>
         <div class="video-frame">
-          <video data-launch controls playsinline preload="metadata" poster="assets/launch-poster.png">
+          <video data-launch controls playsinline preload="metadata" poster="assets/launch-poster.jpg">
             <source src="assets/lunatap-launch.mp4" type="video/mp4">
           </video>
         </div>
@@ -279,22 +316,21 @@ POST api.example.com/v1/orders  <span class="r">403</span>  card_declined</pre>
 
     <!-- Closing install -->
     <section class="closing">
-      <div class="moon moon-small" aria-hidden="true"></div>
+      <div class="closing-moon" aria-hidden="true"></div>
       <div class="wrap closing-inner">
-        <h2>One command. Every IDE on your&nbsp;Mac.</h2>
-        <div class="install install-light" data-copy-root>
-          <div class="install-cmd" tabindex="0" aria-label="Install command">
-            <span class="prompt" aria-hidden="true">$</span>
-            <code data-copy-text>curl -fsSL https://raw.githubusercontent.com/Parvez2017/lunatap/main/install.sh | bash</code>
-          </div>
+        <h2>One command.<br>Every AI tool on your Mac.</h2>
+        <div class="install" data-copy-root>
+          <span class="prompt" aria-hidden="true">$</span>
+          <code class="install-cmd" data-copy-text tabindex="0">curl -fsSL https://raw.githubusercontent.com/Parvez2017/lunatap/main/install.sh | bash</code>
           <button class="copy" type="button" data-copy aria-label="Copy install command">
+            <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M5 1.5A1.5 1.5 0 0 1 6.5 0h7A1.5 1.5 0 0 1 15 1.5v7a1.5 1.5 0 0 1-1.5 1.5H12v-1.5h1.5v-7h-7V3H5V1.5ZM1 6.5A1.5 1.5 0 0 1 2.5 5h7A1.5 1.5 0 0 1 11 6.5v7A1.5 1.5 0 0 1 9.5 15h-7A1.5 1.5 0 0 1 1 13.5v-7Zm1.5 0v7h7v-7h-7Z"/></svg>
             <span data-copy-label>Copy</span>
           </button>
         </div>
         <p class="closing-then">Then restart your IDE and ask: <em>“Open Settings on the simulator and tell me the iOS version.”</em></p>
-        <div class="hero-actions">
-          <a class="btn btn-moon" href="https://github.com/Parvez2017/lunatap">View on GitHub</a>
-          <a class="btn btn-ghost" href="https://github.com/Parvez2017/lunatap/blob/main/docs/ios.md">Read the iOS guide</a>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://github.com/Parvez2017/lunatap">View on GitHub</a>
+          <a class="btn btn-secondary" href="https://github.com/Parvez2017/lunatap/blob/main/docs/ios.md">Read the iOS guide</a>
         </div>
       </div>
     </section>
@@ -309,6 +345,7 @@ POST api.example.com/v1/orders  <span class="r">403</span>  card_declined</pre>
       </p>
       <nav aria-label="Footer">
         <a href="https://github.com/Parvez2017/lunatap">GitHub</a>
+        <a href="https://github.com/Parvez2017/lunatap/blob/main/docs/ios.md">iOS guide</a>
         <a href="https://github.com/Parvez2017/lunatap/issues">Issues</a>
         <a href="https://github.com/Parvez2017/lunatap/blob/main/SECURITY.md">Security</a>
       </nav>
