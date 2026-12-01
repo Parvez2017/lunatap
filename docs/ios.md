@@ -85,6 +85,8 @@ From your IDE, ask:
 
 The agent calls `mobile_build`, fixes any compiler errors it gets back, then taps through the app. Builds go to `~/Library/Caches/lunatap/DerivedData`, so Xcode's own build folder is untouched.
 
+**React Native, Flutter and Expo** apps build the same way: point Lunatap at the project root and it builds the Xcode workspace in `ios/`. Run the framework's usual setup first: `pod install` in `ios/` for React Native, `flutter build ios --config-only` for Flutter, `npx expo prebuild` for Expo. Testing (tapping, checking, logs) works on any iOS app, whatever it's built with.
+
 To try it before you point it at your own app, build an example app from this repository: `lunatap build ~/.lunatap/examples/LunarBrew`.
 
 > Building for a real iPhone isn't supported yet. For a phone, build and install your app from Xcode as usual, then let Lunatap test it.

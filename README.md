@@ -7,7 +7,8 @@
 <p align="center">
   <b>Let your AI agent test your iOS app.</b><br>
   Your coding agent builds the app, taps through it on a simulator or an iPhone,<br>
-  checks every screen, and brings back the logs and network calls as evidence.
+  checks every screen, and brings back the logs and network calls as evidence.<br>
+  <sub>Works with any iOS app: SwiftUI, UIKit, React Native, Flutter and Expo.</sub>
 </p>
 
 <p align="center">
