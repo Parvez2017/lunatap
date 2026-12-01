@@ -138,6 +138,7 @@ h1, h2, h3 { margin: 0; font-weight: 700; line-height: 1.05; letter-spacing: -0.
   line-height: 0.98;
 }
 .h1-accent { color: var(--moon-pale); }
+.lede-punch { margin: -8px 0 var(--s-3); font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem); font-weight: 650; color: var(--moon-pale); }
 .stacks { margin: -10px 0 var(--s-3); font-size: 0.92rem; color: var(--ink-3); }
 .stacks b { color: var(--ink-2); font-weight: 600; }
 .lede { max-width: 42rem; margin: var(--s-2) 0 var(--s-3); color: var(--ink-2); font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.22rem); }
@@ -462,7 +463,8 @@ pre b { color: var(--ink); font-weight: 600; }
   filter: blur(10px);
 }
 .closing-inner { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; }
-.closing h2 { font-size: clamp(2.2rem, 1.4rem + 3.2vw, 4rem); margin-bottom: var(--s-3); }
+.closing h2 { font-size: clamp(2.2rem, 1.4rem + 3.2vw, 4rem); margin-bottom: var(--s-2); }
+.closing-sub { margin: 0 0 var(--s-3); color: var(--ink-2); font-size: clamp(1.02rem, 0.98rem + 0.3vw, 1.18rem); max-width: 38rem; }
 .closing-then { margin: var(--s-2) 0 0; color: var(--ink-2); max-width: 40rem; }
 .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: var(--s-3); }
 .btn { display: inline-flex; align-items: center; height: 44px; padding: 0 20px; border-radius: 10px; font-weight: 600; text-decoration: none; transition: background-color 0.2s, border-color 0.2s, transform 0.2s var(--ease); }

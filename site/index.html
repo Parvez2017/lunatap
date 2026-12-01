@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lunatap: your AI agent writes the code, now it can test the iOS app</title>
-  <meta name="description" content="Lunatap lets Claude Code, Cursor and Codex build your iOS app, run it in the Simulator, tap through the change and prove it works, with screenshots, logs and network calls. Free, open source, runs on your Mac.">
+  <title>Lunatap: your AI agent writes the code. Lunatap tests the app.</title>
+  <meta name="description" content="Give Claude Code, Cursor and Codex the ability to test your iOS app: see the screen, tap buttons, navigate flows, verify results and investigate bugs with screenshots, logs and network calls. Free and open source.">
   <meta name="author" content="Md Parvej Hosen">
-  <meta property="og:title" content="Lunatap: your AI agent writes the code. Now it can test the app.">
+  <meta property="og:title" content="Your AI agent writes the code. Lunatap tests the app.">
   <meta property="og:description" content="Stop being your AI agent's QA tester. Lunatap lets it build, run and verify your iOS app in the Simulator. Free and open source.">
   <meta property="og:image" content="https://parvez2017.github.io/lunatap/assets/og.png">
   <meta property="og:url" content="https://parvez2017.github.io/lunatap/">
@@ -52,12 +52,13 @@
         <a class="pill" href="https://github.com/Parvez2017/lunatap">
           <span class="pill-tag">New</span> Free and open source · v0.1 <span aria-hidden="true">→</span>
         </a>
-        <h1>Your AI agent writes the code.<br><span class="h1-accent">Now it can test the app.</span></h1>
+        <h1>Your AI agent writes the code.<br><span class="h1-accent">Lunatap tests the app.</span></h1>
         <p class="lede">
-          Lunatap lets Claude Code, Cursor and Codex build your iOS app, run it in the Simulator,
-          tap through the change and prove it works, with screenshots, logs and network calls.
-          No more building, clicking and pasting errors back yourself.
+          Give Claude Code, Cursor and Codex the ability to test your iOS app. Lunatap lets your agent
+          see the screen, tap buttons, navigate flows, verify results and investigate bugs using
+          screenshots, logs and network calls.
         </p>
+        <p class="lede-punch">Stop being your AI agent's QA tester.</p>
         <p class="stacks">Works with any iOS app: <b>SwiftUI</b> · <b>UIKit</b> · <b>React Native</b> · <b>Flutter</b> · <b>Expo</b></p>
 
         <div class="install" data-copy-root>
@@ -68,7 +69,7 @@
             <span data-copy-label>Copy</span>
           </button>
         </div>
-        <p class="install-note">One command on a Mac with Xcode. Plugs into the agent you already use.</p>
+        <p class="install-note">One command on your Mac. Connects to the coding agent you already use.</p>
         <a class="byline" href="https://www.linkedin.com/in/parvej2017/">
           <img class="byline-avatar" src="assets/parvej.jpg" alt="" width="34" height="34">
           <span>Built by <b>Md Parvej Hosen</b><span class="byline-role"> · Founding Engineer, Flight Technologies Inc.</span></span>
@@ -160,27 +161,27 @@
     <section class="section loop" id="loop">
       <div class="wrap">
         <header class="section-head">
-          <h2>Today the loop ends at “it compiles”.<br><span class="dim">Lunatap closes it.</span></h2>
-          <p>Right now your agent changes the code, says “done”, and you build, open the Simulator, tap through and paste back what broke. With Lunatap the agent does that loop itself, and comes back with proof.</p>
+          <h2>Your agent writes the code.<br><span class="dim">Lunatap closes the testing loop.</span></h2>
+          <p>Your AI coding agent can write code, but someone still has to open the app, tap through screens, check the results and report bugs. Lunatap gives your agent the tools to do that itself.</p>
         </header>
 
         <div class="loop-grid" data-tabs>
           <div class="steps" role="tablist" aria-label="The loop">
             <button role="tab" id="t-build" aria-controls="p-build" aria-selected="true">
               <b>Build</b>
-              <span>Compiles and relaunches your app. Build errors come back as <code>file:line</code>, so the agent fixes them before you ever see them.</span>
+              <span>Build, install and launch your app. When something fails to compile, your agent gets the errors to fix before testing.</span>
             </button>
             <button role="tab" id="t-look" aria-controls="p-look" aria-selected="false" tabindex="-1">
-              <b>Look</b>
-              <span>Reads the real screen: every button, label and field, numbered. Even text drawn in custom views.</span>
+              <b>See</b>
+              <span>Inspect what's actually on the screen. Get a numbered list of buttons, labels, fields and other visible elements.</span>
             </button>
             <button role="tab" id="t-act" aria-controls="p-act" aria-selected="false" tabindex="-1">
               <b>Act</b>
-              <span>Taps, types and swipes like a user. It won't tap if the screen moved since it looked, so no blind clicks.</span>
+              <span>Tap, type, swipe and navigate through your app. Lunatap helps your agent interact with the screen without blindly clicking.</span>
             </button>
             <button role="tab" id="t-check" aria-controls="p-check" aria-selected="false" tabindex="-1">
-              <b>Check</b>
-              <span>Checks the screen says what it should. A failure comes back with the screen, the logs and the network calls.</span>
+              <b>Verify</b>
+              <span>Check that the app behaves as expected. Inspect screenshots, logs and network requests when something goes wrong.</span>
             </button>
           </div>
 
@@ -231,14 +232,14 @@ process HelloLunatap, 443 lines buffered,
     <section class="section" id="features">
       <div class="wrap">
         <header class="section-head">
-          <h2>Everything between “it compiles”<br><span class="dim">and “it works”.</span></h2>
+          <h2>Your AI agent can do more<br><span class="dim">than write code.</span></h2>
         </header>
 
         <div class="bento" data-spotlight>
           <article class="card card-wide">
             <div class="card-copy">
-              <h3>Bugs arrive with their cause</h3>
-              <p>Every tap reports the app's log lines and the HTTP calls it triggered. When checkout fails, the 403 and the server's reason are already attached, so nobody goes digging.</p>
+              <h3>Catch bugs with context</h3>
+              <p>Every interaction can capture app logs and HTTP requests. Your agent gets the context it needs to investigate failures.</p>
             </div>
 <pre class="card-code"><span class="c">› mobile_act(action="tap", target="Checkout")</span>
 <span class="g">OK</span>: Tapped at [500, 880] (normalized).
@@ -250,13 +251,21 @@ POST api.example.com/v1/orders  <span class="r">403</span>  card_declined</pre>
           </article>
 
           <article class="card">
+            <div class="card-visual visual-agent" aria-hidden="true">
+              <span>tap</span><span>type</span><span>swipe</span><span>navigate</span><span>assert</span>
+            </div>
+            <h3>Test real interactions</h3>
+            <p>Let your agent navigate screens, tap buttons, type into forms and complete user flows.</p>
+          </article>
+
+          <article class="card">
             <div class="card-visual visual-flows" aria-hidden="true">
               <span><i class="g">PASS</i> iPhone 17 Pro Max · 9/9</span>
               <span><i class="g">PASS</i> iPhone 17e · 9/9</span>
               <span><i class="g">PASS</i> iPad Pro 11-inch · 9/9</span>
             </div>
-            <h3>Catch regressions on every device</h3>
-            <p>Record a flow once. Replay it on iPhone and iPad in parallel before every merge. It stops at the first wrong screen.</p>
+            <h3>Test across simulators</h3>
+            <p>Replay flows across iPhone and iPad simulators in parallel and catch regressions before merging.</p>
           </article>
 
           <article class="card">
@@ -264,8 +273,8 @@ POST api.example.com/v1/orders  <span class="r">403</span>  card_declined</pre>
               <img src="assets/phone-poster.jpg" alt="" loading="lazy">
               <span class="caption-chip">4. Add oat milk</span>
             </div>
-            <h3>Demos that record themselves</h3>
-            <p>Turn any session into a captioned video for your pull request, your PM or your release notes.</p>
+            <h3>Record testing sessions</h3>
+            <p>Generate captioned walkthrough videos you can share in pull requests, with your team or in release notes.</p>
           </article>
 
           <article class="card">
@@ -273,8 +282,8 @@ POST api.example.com/v1/orders  <span class="r">403</span>  card_declined</pre>
               <i style="left: 18%; top: 30%"></i><i style="left: 42%; top: 58%"></i><i style="left: 66%; top: 26%"></i>
               <b style="left: 70%; top: 62%">57+</b>
             </div>
-            <h3>Sees what the tree can't</h3>
-            <p>Map pins and custom-drawn views aren't in the accessibility tree. Lunatap finds them in the pixels, so your agent can tap them too.</p>
+            <h3>See beyond the accessibility tree</h3>
+            <p>Detect and interact with visual elements, including map pins and custom-drawn views.</p>
           </article>
 
           <article class="card">
@@ -282,16 +291,16 @@ POST api.example.com/v1/orders  <span class="r">403</span>  card_declined</pre>
               <span class="dev">Simulator<small>Xcode 15–27</small></span>
               <span class="dev">iPhone<small>free Apple ID</small></span>
             </div>
-            <h3>Simulator or your iPhone</h3>
-            <p>Every Simulator from Xcode 15 on, plus your own iPhone or iPad. A free Apple ID is enough.</p>
+            <h3>Test on your own devices</h3>
+            <p>Run on iOS simulators or your own iPhone and iPad.</p>
           </article>
 
           <article class="card">
             <div class="card-visual visual-agent" aria-hidden="true">
               <span>plan</span><em>→</em><span>check</span><em>→</em><span>act</span><em>→</em><span>verify</span>
             </div>
-            <h3>Or hand off the whole task</h3>
-            <p>Describe the goal and walk away. Lunatap's own agent plans, taps and verifies it, on OpenAI, Gemini, Anthropic or a local model.</p>
+            <h3>Delegate an entire test</h3>
+            <p>Describe what you want tested and let Lunatap's task agent plan, interact with the app and verify the result.</p>
           </article>
         </div>
       </div>
@@ -337,7 +346,8 @@ POST api.example.com/v1/orders  <span class="r">403</span>  card_declined</pre>
     <section class="closing">
       <div class="closing-moon" aria-hidden="true"></div>
       <div class="wrap closing-inner">
-        <h2>Stop being your agent's<br>QA tester.</h2>
+        <h2>Stop being your AI agent's<br>QA tester.</h2>
+        <p class="closing-sub">Your agent writes the code. Lunatap tests the app.<br>Install Lunatap and let your coding agent take testing off your hands.</p>
         <div class="install" data-copy-root>
           <span class="prompt" aria-hidden="true">$</span>
           <code class="install-cmd" data-copy-text tabindex="0">curl -fsSL https://raw.githubusercontent.com/Parvez2017/lunatap/main/install.sh | bash</code>
@@ -346,7 +356,7 @@ POST api.example.com/v1/orders  <span class="r">403</span>  card_declined</pre>
             <span data-copy-label>Copy</span>
           </button>
         </div>
-        <p class="closing-then">One command, then restart your IDE and ask: <em>“Build my app, sign in with the test account and check the home screen loads.”</em></p>
+        <p class="closing-then">One command. Then ask your agent: <em>“Test the checkout flow. Add a product to the cart, check the total and complete the order.”</em></p>
         <div class="actions">
           <a class="btn btn-primary" href="https://github.com/Parvez2017/lunatap">View on GitHub</a>
           <a class="btn btn-secondary" href="https://github.com/Parvez2017/lunatap/blob/main/docs/ios.md">Read the iOS guide</a>
@@ -360,7 +370,7 @@ POST api.example.com/v1/orders  <span class="r">403</span>  card_declined</pre>
       <div class="foot-panel">
         <div class="foot-cell foot-intro">
           <a class="brand" href="#top"><img src="assets/lunatap-logo.svg" alt="" width="26" height="26"><span>Lunatap</span></a>
-          <p class="foot-tagline">Your agent writes the code.<br><span>Lunatap proves it works.</span></p>
+          <p class="foot-tagline">Your agent writes the code.<br><span>Lunatap tests the app.</span></p>
           <div class="creator">
             <span class="creator-label">Created by</span>
             <div class="creator-row">
